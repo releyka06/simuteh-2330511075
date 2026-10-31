@@ -1,138 +1,44 @@
-# SIMUTEH - Praktikum Computer Vision
+# SIMUTEH - Evaluasi Praktikum P1-P4 Computer Vision
 
-Repository ini berisi dokumentasi dan hasil pengerjaan praktikum mata kuliah Computer Vision.
+Sistem Pemeriksaan Mutu Daun Teh berbasis citra (dataset sintetis).
 
-## Daftar Praktikum
+## Cara menjalankan
+1. Buka folder repository ini dari Google Drive di Google Colab.
+2. Bangkitkan dataset: `python src/buat_dataset_sintetis.py` dari folder utama. SEED yang dipakai: 1075 (4 digit terakhir NIM).
+3. Jalankan notebook B1 sampai B5 di folder `notebook/` secara berurutan dengan Restart and Run All.
+4. Versi pustaka ada di `requirements.txt`.
 
-### B1 - Lingkungan
-Pengenalan lingkungan kerja, instalasi dan pemeriksaan library, serta persiapan dataset untuk praktikum Computer Vision.
+## Parameter praproses final
+~~~json
+{
+  "lebar": 640,
+  "gamma": 1.2,
+  "clahe_clip": 1.0,
+  "clahe_tile": 16,
+  "penapis": "median",
+  "kernel": 5,
+  "sigma": 1.0,
+  "tajam_k": 0.0
+}
+~~~
+Disimpan di `hasil/param_praproses.json`. Urutan: ubah ukuran, gamma, CLAHE kanal V, redam derau (median), penajaman tidak dipakai.
 
-### B2 - Citra Warna
-Praktikum pengolahan citra warna menggunakan OpenCV dan NumPy, termasuk analisis serta manipulasi citra.
-
-### B3 - Histogram
-Praktikum analisis histogram citra, contrast stretching, histogram equalization, gamma correction, dan CLAHE.
-
-## Struktur Repository
-
-```text
-simuteh-2330511075/
-├── data/
-├── notebook/
-│   ├── B1_lingkungan.ipynb
-│   ├── B2_citra_warna.ipynb
-│   └── B3_histogram.ipynb
-├── src/
-│   ├── utils_cv.py
-│   └── buat_dataset_sintetis.py
-├── hasil/
-├── laporan/
-├── README.md
-├── requirements.txt
-└── .gitignore
-
-
-## B5 - Praproses Citra
-
-### Tujuan
-Tahap ini melakukan praproses citra daun untuk meningkatkan kualitas citra,
-mengurangi noise, dan membantu memperjelas perbedaan area daun sehat dan bercak.
-
-### Parameter Praproses
-
-| Parameter | Nilai |
-|---|---:|
-| Lebar citra | 640 |
-| Gamma | 1.0 |
-| CLAHE Clip Limit | 2.0 |
-| CLAHE Tile Grid | 8 |
-| Filter | Median |
-| Kernel | 3 |
-| Sigma | 1.0 |
-| Ketajaman | 0.0 |
-
-Parameter disimpan pada `hasil/param_praproses.json`.
-
-### Tahapan Pipeline
-1. Resize citra menjadi lebar 640 piksel.
-2. Koreksi gamma.
-3. Peningkatan kontras lokal menggunakan CLAHE.
-4. Pengurangan noise menggunakan median filtering.
-5. Penajaman citra (dinonaktifkan dengan tajam_k = 0.0).
-
-### Hasil Pengujian
-- Pengujian kontras bercak dilakukan pada 40 citra berbercak.
-- Pengujian variasi intensitas dilakukan pada 20 citra sehat.
-- Rata-rata perubahan standar deviasi citra sehat: -10.864%.
-- Kontras bercak meningkat pada 9 dari 10 kombinasi kelas dan kondisi pencahayaan.
-
-### File Hasil
-- `hasil/param_praproses.json`
-- `hasil/b5_hasil_kb_40_citra.csv`
-- `hasil/b5_tabel12_perbandingan_kb.csv`
-- `hasil/b5_hasil_sehat_20_citra.csv`
-- `hasil/b5_ringkasan_sehat.csv`
-- `hasil/b5_panel_citra_sehat.png`
-- `hasil/b5_diagram_alur_praproses.png`
-
-### Reproducibility
-1. Clone repository.
-2. Buka notebook B5 di Google Colab.
-3. Pastikan dataset tersedia di folder `data/sintetis/`.
-4. Jalankan seluruh cell notebook dari awal sampai akhir.
-5. Gunakan parameter yang tersimpan pada `hasil/param_praproses.json`.
-
-Dataset sintetis dibuat menggunakan seed 1075 agar proses pembangkitan data dapat direproduksi.
-
-
-## B5 - Praproses Citra
-
-### Tujuan
-Tahap ini melakukan praproses citra daun untuk meningkatkan kualitas citra,
-mengurangi noise, dan membantu memperjelas perbedaan area daun sehat dan bercak.
-
-### Parameter Praproses
-
-| Parameter | Nilai |
-|---|---:|
-| Lebar citra | 640 |
-| Gamma | 1.0 |
-| CLAHE Clip Limit | 2.0 |
-| CLAHE Tile Grid | 8 |
-| Filter | Median |
-| Kernel | 3 |
-| Sigma | 1.0 |
-| Ketajaman | 0.0 |
-
-Parameter disimpan pada `hasil/param_praproses.json`.
-
-### Tahapan Pipeline
-1. Resize citra menjadi lebar 640 piksel.
-2. Koreksi gamma.
-3. Peningkatan kontras lokal menggunakan CLAHE.
-4. Pengurangan noise menggunakan median filtering.
-5. Penajaman citra (dinonaktifkan dengan tajam_k = 0.0).
-
-### Hasil Pengujian
-- Pengujian kontras bercak dilakukan pada 40 citra berbercak.
-- Pengujian variasi intensitas dilakukan pada 20 citra sehat.
-- Rata-rata perubahan standar deviasi citra sehat: -10.864%.
-- Kontras bercak meningkat pada 9 dari 10 kombinasi kelas dan kondisi pencahayaan.
-
-### File Hasil
-- `hasil/param_praproses.json`
-- `hasil/b5_hasil_kb_40_citra.csv`
-- `hasil/b5_tabel12_perbandingan_kb.csv`
-- `hasil/b5_hasil_sehat_20_citra.csv`
-- `hasil/b5_ringkasan_sehat.csv`
-- `hasil/b5_panel_citra_sehat.png`
-- `hasil/b5_diagram_alur_praproses.png`
-
-### Reproducibility
-1. Clone repository.
-2. Buka notebook B5 di Google Colab.
-3. Pastikan dataset tersedia di folder `data/sintetis/`.
-4. Jalankan seluruh cell notebook dari awal sampai akhir.
-5. Gunakan parameter yang tersimpan pada `hasil/param_praproses.json`.
-
-Dataset sintetis dibuat menggunakan seed 1075 agar proses pembangkitan data dapat direproduksi.
+## Ringkasan hasil
+KB kanal R sebelum dan sesudah praproses (40 citra berbercak):
+~~~
+       kondisi  KB_sebelum  KB_sesudah  perubahan_%
+        normal        8.92       17.06        91.25
+         gelap        9.64       24.56       154.78
+        terang        6.07        9.83        61.91
+kontras_rendah        3.60        9.33       158.97
+      bayangan        4.87        9.82       101.68
+~~~
+Uji bercak palsu, std daun sehat kanal R (20 citra sehat):
+~~~
+       kondisi  std_sebelum  std_sesudah  perubahan_%
+        normal         9.80         6.49       -33.72
+         gelap        10.35         4.11       -60.36
+        terang        13.03         7.58       -41.81
+kontras_rendah        10.52         4.68       -55.56
+      bayangan        12.16         7.09       -41.65
+~~~
