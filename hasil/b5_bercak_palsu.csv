@@ -1,0 +1,8 @@
+,calon_sebelum,calon_sebelum,calon_sesudah,calon_sesudah
+,mean,max,mean,max
+kondisi,,,,
+normal,0.0,0,0.0,0
+gelap,0.0,0,0.0,0
+terang,0.25,1,0.5,1
+kontras_rendah,6.0,19,2.25,5
+bayangan,10.5,12,3.0,4
