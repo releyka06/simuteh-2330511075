@@ -1,0 +1,4 @@
+metode,pergeseran_Hue_rata2,KB_kanal_H
+asli,0.0,5.4
+CLAHE kanal V,0.03,5.43
+CLAHE tiap kanal BGR,16.33,0.2

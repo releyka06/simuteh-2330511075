@@ -1,0 +1,9 @@
+citra,kondisi,perbaikan,dipilih,KB_sebelum,KB_sesudah
+teh_042.png,gelap,gamma0.5,False,4.01,3.42
+teh_022.png,gelap,gamma0.5,False,2.85,2.31
+teh_043.png,terang,gamma1.8,True,4.25,4.65
+teh_023.png,terang,gamma1.8,True,2.81,3.06
+teh_044.png,kontras_rendah,gamma1.8,True,1.69,1.79
+teh_024.png,kontras_rendah,gamma1.8,True,1.62,1.68
+teh_045.png,bayangan,CLAHE,True,1.55,1.76
+teh_025.png,bayangan,CLAHE,True,1.08,1.63
