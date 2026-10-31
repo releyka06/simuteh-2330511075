@@ -1,10 +1,10 @@
 {
   "lebar": 640,
-  "gamma": 1.0,
-  "clahe_clip": 2.0,
-  "clahe_tile": 8,
+  "gamma": 1.2,
+  "clahe_clip": 1.0,
+  "clahe_tile": 16,
   "penapis": "median",
-  "kernel": 3,
+  "kernel": 5,
   "sigma": 1.0,
   "tajam_k": 0.0
 }
