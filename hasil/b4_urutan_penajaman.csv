@@ -1,0 +1,5 @@
+penapis,urutan,PSNR_dB,std_latar
+Gaussian,tajam->redam,30.35,8.02
+Gaussian,redam->tajam,30.19,8.25
+Median,tajam->redam,30.16,8.12
+Median,redam->tajam,31.12,7.24
