@@ -1,0 +1,2 @@
+tanggal,kegiatan,yang dikerjakan,hasil,umpan balik mitra,rencana perbaikan
+2026-12-05,P7 segmentasi,"Membandingkan metode ambang, K-means, region growing, dan watershed serta mengembangkan modul segmentasi.py.",Akurasi kelas 0.983; galat jumlah 0.20,"Belum ada, menunggu peninjauan overlay oleh mitra.",Meminta masukan mitra dan menguji segmentasi menggunakan foto daun teh nyata.
