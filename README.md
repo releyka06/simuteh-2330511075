@@ -225,7 +225,7 @@ Hasil ini berlaku untuk dataset praktikum dan belum dapat digeneralisasikan ke s
 
 ## Bagian yang Belum Selesai
 
-`<ISI: tulis bagian yang belum selesai per pertemuan, atau "Tidak ada; seluruh TUGAS dan Jawaban Analisis P1-P12 sudah terisi.">`
+Tidak ada. Seluruh TUGAS dan Jawaban Analisis P1-P12 sudah terisi, dan setiap notebook sudah dijalankan dari awal.
 
 ## Penggunaan Alat Bantu AI
 
