@@ -18,7 +18,7 @@ SIMUTEH adalah alat bantu. Keputusan akhir mutu tetap berada pada petugas sortir
 ## Repository dan Versi
 
 - **Repository GitHub:** https://github.com/releyka06/simuteh-2330511075
-- **Tag versi terakhir:** `<ISI: tag terakhir, mis. v0.8-cnn atau v1.0-final>`
+- **Tag versi terakhir:** `v0.8-cnn`
 
 **Daftar tag versi repository:**
 
@@ -28,7 +28,7 @@ SIMUTEH adalah alat bantu. Keputusan akhir mutu tetap berada pada petugas sortir
 - `v0.4-segmentasi`
 - `v0.5-fitur`
 - `v0.6-geometri`
-- `<ISI: tag P11>`
+- `v0.7-klasifikasi`
 - `v0.8-cnn`
 
 ## Tujuan Proyek
@@ -137,8 +137,9 @@ Notebook: `P7_segmentasi`.
 
 **Hasil praktikum:**
 
-- `<ISI: metode segmentasi yang dibandingkan (ambang global/adaptif, Otsu, region growing, watershed, klaster)>`
-- `<ISI: metode terbaik menurut IoU terhadap mask acuan>`
+- Membandingkan segmentasi mask daun: ambang global, ambang adaptif, Otsu, K-means, dan region growing (kanal Gray dan S). Watershed dipakai untuk memisahkan bercak.
+- Metode terbaik: **Otsu pada kanal S + perapian mask** (rerata IoU daun 0,993; IoU kondisi terburuk 0,983 pada kontras rendah; waktu sekitar 9,4 ms per citra).
+- Modul `src/segmentasi.py` ditambahkan. Rangkaian P7 dibandingkan dengan P6 pada 60 citra: akurasi kelas naik dari 0,967 menjadi 0,983, galat jumlah bercak turun dari 0,433 menjadi 0,200, IoU bercak naik dari 0,763 menjadi 0,801.
 - Bahan progress report pra-UTS ada di `laporan/p7_progress_report.md`.
 
 **Tag versi:** `v0.4-segmentasi`
@@ -153,8 +154,10 @@ Notebook: `P9_fitur`.
 
 **Hasil praktikum:**
 
-- `<ISI: fitur warna, bentuk, tekstur, dan fitur proyek (persen bercak, persen kuning) yang diekstraksi>`
-- `<ISI: fitur dengan F_kelas tertinggi>`
+- Mengekstraksi fitur warna, bentuk (luas, kebulatan, momen Hu), tekstur (GLCM, LBP), dan fitur turunan proyek (persen bercak, jumlah bercak, persen kuning, rerata luas bercak).
+- Fitur dinilai dengan rasio F: **rerata luas bercak** (F_kelas 14,616), **jumlah bercak** (12,751), dan **hue02** (9,399) paling memisahkan kelas.
+- Fitur rerata R, S, dan V ditolak karena lebih dipengaruhi cahaya (F_kondisi tinggi) daripada kelas mutu.
+- Delapan fitur terpilih, distandardisasi dengan rerata dan simpangan baku dari data latih saja (mencegah kebocoran data).
 - Tabel fitur proyek disusun sebagai luaran team-based project.
 
 **Tag versi:** `v0.5-fitur`
@@ -165,8 +168,10 @@ Notebook: `P10_geometri`.
 
 **Hasil praktikum:**
 
-- `<ISI: transformasi yang diuji (src/geometri.py, src/simulasi.py)>`
-- `<ISI: metode pencocokan/penjajaran dan hasil evaluasinya>`
+- Menguji translasi, skala, rotasi, serta interpolasi NEAREST, LINEAR, CUBIC, dan INTER_AREA (modul `src/geometri.py` dan `src/simulasi.py`).
+- Pelurusan nampan memakai **homografi** (4 titik). Normalisasi orientasi daun dengan momen orde dua menurunkan jarak HOG akibat rotasi.
+- Pencocokan titik kunci dengan RANSAC: **SIFT** (keberhasilan 75%, galat median 0,52 piksel) lebih baik daripada ORB (63%, 1,19 piksel). Dengan pola acuan, keberhasilan SIFT naik menjadi 100%.
+- Kondisi paling sulit dijajarkan: kontras rendah.
 
 **Tag versi:** `v0.6-geometri`
 
@@ -177,10 +182,13 @@ Notebook: `P11_klasifikasi`.
 **Hasil praktikum:**
 
 - Data dibagi menjadi latih, validasi, dan uji.
-- `<ISI: hasil KNN dan SVM (akurasi dan F1 makro pada data uji)>`
+- Dataset tahap 2: 300 citra sintetis (100 per kelas), dibagi berstrata 60/20/20 (latih, validasi, uji), `random_state` 1075.
+- KNN terbaik: k = 1 pada fitur terpilih P9 dengan normalisasi (F1 makro validasi silang 0,996).
+- **SVM linear (C = 1)**: akurasi dan F1 makro **1,000** pada uji tahap 2 (60 citra), dan **0,983** pada 60 citra P1-P10 (59 dari 60 benar; satu daun sehat teh_001 ditebak ringan).
+- Pembagian acak per foto menghasilkan skor terlalu tinggi dibanding pembagian per daun (kebocoran data).
 - SVM dengan fitur rekayasa menjadi pembanding utama pada P12.
 
-**Tag versi:** `<ISI: tag P11>`
+**Tag versi:** `v0.7-klasifikasi`
 
 ## P12: CNN dan Transfer Learning
 
@@ -195,15 +203,15 @@ Notebook: `P12_CNN_2330511075`.
 
 **Perbandingan F1 makro pada data uji:**
 
-| Metode | F1 makro uji |
-|---|---:|
-| SVM fitur rekayasa (P11) | 1,000 |
-| MobileNetV2 fine-tuning | 0,983 |
-| MobileNetV2 kepala saja | 0,950 |
-| CNN + augmentasi | 0,606 |
-| CNN dari awal | `<ISI>` |
+| Metode | Akurasi uji | F1 makro uji |
+|---|---:|---:|
+| SVM fitur rekayasa (P11) | 1,000 | 1,000 |
+| MobileNetV2 fine-tuning | 0,983 | 0,983 |
+| MobileNetV2 kepala saja | 0,950 | 0,950 |
+| CNN + augmentasi | 0,600 | 0,606 |
+| CNN dari awal | 0,450 | 0,426 |
 
-SVM dengan fitur rekayasa paling baik pada data sekecil ini (180 citra latih). Transfer learning jauh lebih baik daripada CNN dari awal.
+SVM dengan fitur rekayasa paling baik pada data sekecil ini (180 citra latih). Transfer learning jauh lebih baik daripada CNN dari awal. Pendekatan akhir proyek: **SVM dengan fitur rekayasa** sebagai pendekatan utama, dengan TL MobileNetV2 fine-tuning sebagai pembanding.
 
 **Tag versi:** `v0.8-cnn`
 
