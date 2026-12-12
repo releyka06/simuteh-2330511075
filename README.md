@@ -1,195 +1,232 @@
-# SIMUTEH – Analisis Citra Daun Teh Berbasis Computer Vision
+# SIMUTEH – Praktikum Computer Vision
 
-Studi kasus praktikum Computer Vision, Program Studi Teknik Informatika, Universitas Muhammadiyah Sukabumi (UMMI).
+Repository ini berisi dokumentasi dan hasil praktikum mata kuliah Computer Vision dengan studi kasus **SIMUTEH (Sistem Pemeriksaan Mutu Daun Teh Berbasis Citra)** untuk kelompok tani teh rakyat di Kabupaten Sukabumi. Proyek ini menerapkan pengolahan citra digital untuk menilai mutu daun teh dari **persentase bercak** pada permukaan daun, lalu menebak kelas mutu: **sehat**, **ringan**, atau **berat**.
 
-## Deskripsi Proyek
+SIMUTEH adalah alat bantu. Keputusan akhir mutu tetap berada pada petugas sortir.
 
-SIMUTEH merupakan proyek pengolahan citra digital untuk menganalisis kualitas visual daun teh berdasarkan keberadaan bercak pada permukaan daun.
+## Identitas
 
-Proyek ini mencakup tahapan pengenalan citra, analisis warna, histogram, penapisan, praproses, deteksi tepi, dan analisis morfologi bercak. Hasil analisis berupa luas bercak, persentase bercak terhadap luas daun, jumlah komponen bercak, serta klasifikasi kondisi daun.
+- **Nama:** Releyka Nahya Kesuma
+- **NIM:** 2330511075
+- **Kelas:** TI-7B
+- **SEED:** 1075 (empat digit terakhir NIM)
+- **Dosen pengampu:** Asriyanik, M.T.
+- **Program Studi:** Teknik Informatika
+- **Universitas:** Universitas Muhammadiyah Sukabumi
+- **Tahun Akademik:** 2026/2027
 
-Sistem ini merupakan alat bantu analisis. Keputusan akhir mengenai mutu daun tetap dilakukan oleh petugas.
+## Repository dan Versi
 
-## Struktur Proyek
+- **Repository GitHub:** https://github.com/releyka06/simuteh-2330511075
+- **Tag versi terakhir:** `<ISI: tag terakhir, mis. v0.8-cnn atau v1.0-final>`
 
-    simuteh-2330511075/
-    ├── hasil/
-    │   ├── param_praproses.json
-    │   ├── param_bercak.json
-    │   ├── p5_f1_kondisi.png
-    │   ├── p5_tabel_tepi.csv
-    │   ├── p6_eksperimen_se.csv
-    │   ├── p6_evaluasi_bercak.csv
-    │   └── p6_komponen_benar_palsu.csv
-    ├── notebook/
-    │   ├── B1_lingkungan.ipynb
-    │   ├── B2_citra_warna.ipynb
-    │   ├── B3_histogram.ipynb
-    │   ├── B4_penapisan.ipynb
-    │   ├── B5_praproses.ipynb
-    │   ├── P5_tepi.ipynb
-    │   └── P6_morfologi.ipynb
-    ├── src/
-    │   ├── buat_dataset_sintetis.py
-    │   ├── praproses.py
-    │   ├── utils_cv.py
-    │   ├── utils_tepi.py
-    │   └── bercak.py
-    ├── requirements.txt
-    └── README.md
+**Daftar tag versi repository:**
 
-## Cara Menjalankan
+- `v0.1` (P1-P4)
+- `v0.2-tepi`
+- `v0.3-morfologi`
+- `v0.4-segmentasi`
+- `v0.5-fitur`
+- `v0.6-geometri`
+- `<ISI: tag P11>`
+- `v0.8-cnn`
 
-1. Clone repository:
+## Tujuan Proyek
 
-       git clone https://github.com/releyka06/simuteh-2330511075.git
+1. Menerapkan teknik pengolahan citra digital menggunakan Python dan OpenCV.
+2. Menganalisis karakteristik warna dan kualitas citra daun teh.
+3. Melakukan praproses, deteksi tepi, morfologi, dan segmentasi daun serta bercak.
+4. Mengekstraksi fitur warna, bentuk, dan tekstur.
+5. Menerapkan transformasi geometri dan pencocokan citra.
+6. Membangun model klasifikasi mutu daun teh.
+7. Membandingkan fitur rekayasa (Machine Learning) dengan CNN dan transfer learning.
 
-2. Masuk ke direktori proyek:
+## Dataset
 
-       cd simuteh-2330511075
+Dataset **sintetis** dibangkitkan dengan `src/buat_dataset_sintetis.py` memakai SEED 1075.
 
-3. Pasang pustaka:
+- 60 citra daun teh: 20 sehat, 20 ringan, 20 berat.
+- Lima kondisi cahaya: normal, gelap, terang, kontras rendah, bayangan.
+- Setiap citra punya `mask_daun`, `mask_bercak`, dan `label.csv` (kelas, kondisi cahaya, persen bercak) sebagai acuan.
+- Tidak ada foto lapangan yang dipakai.
 
-       pip install -r requirements.txt
+Folder `data/` tidak disimpan di repository karena dapat dibangkitkan ulang dari SEED yang sama.
 
-4. Bangkitkan dataset sintetis:
+## Teknologi yang Digunakan
 
-       python src/buat_dataset_sintetis.py
+Python, OpenCV (`cv2` 4.14.0 saat dijalankan), NumPy, Pandas, Matplotlib, Scikit-learn, TensorFlow dan Keras, Google Colab, Git dan GitHub. Versi lengkap ada di `requirements.txt`.
 
-5. Jalankan notebook secara berurutan menggunakan Jupyter Notebook atau Google Colab:
+## Cara Menjalankan Proyek
 
-   - B1_lingkungan.ipynb
-   - B2_citra_warna.ipynb
-   - B3_histogram.ipynb
-   - B4_penapisan.ipynb
-   - B5_praproses.ipynb
-   - P5_tepi.ipynb
-   - P6_morfologi.ipynb
+1. Buka notebook di folder `notebook/` menggunakan **Google Colab**.
+2. Pastikan sel identitas berisi `NIM = "2330511075"` (SEED 1075 dihitung otomatis).
+3. Jalankan **Runtime > Restart session and run all**. Dataset dibangkitkan ulang dari SEED.
+4. Sel terakhir tiap notebook membuat `Kode_Pxx_NIM.zip` (folder kerja pertemuan tersebut).
 
-Disarankan menggunakan Restart & Run All untuk memastikan notebook dapat dijalankan dari awal hingga akhir.
+Hasil pelatihan P12 dapat sedikit berbeda antar-runtime karena GPU tidak sepenuhnya deterministik.
 
-## Modul Analisis Bercak
+## Struktur Repository
 
-Modul `src/bercak.py` menyediakan fungsi `analisis_daun()` untuk melakukan analisis bercak pada citra daun teh.
+```text
+simuteh-2330511075/
+│
+├── data/            dataset sintetis (tidak disimpan di repo)
+├── hasil/           tabel, gambar, dan parameter (param_*.json)
+├── laporan/         laporan dan slide evaluasi, logbook, progress report P7
+├── notebook/        notebook P1-P12 (sudah dijalankan, lengkap dengan output)
+├── src/             modul: praproses, bercak, utils_cv, utils_tepi, geometri,
+│                    simulasi, buat_dataset_sintetis
+├── requirements.txt
+└── README.md
+```
 
-Fungsi utama:
+---
 
-    analisis_daun(img_praproses, p=None)
+# Dokumentasi Praktikum
 
-Parameter:
-- `img_praproses`: citra BGR hasil praproses.
-- `p`: parameter analisis bercak tambahan. Jika tidak diberikan, fungsi menggunakan parameter bawaan.
+## P1-P4: Lingkungan, Citra Warna, Histogram, dan Penapisan
 
-Contoh penggunaan dari direktori utama proyek:
+Tahap akuisisi dan praproses. Notebook: `B1_lingkungan`, `B2_citra_warna`, `B3_histogram`, `B4_penapisan`, `B5_praproses`.
 
-    import cv2
-    from src.bercak import analisis_daun
+**Hasil praktikum:**
 
-    # Membaca citra yang sudah melalui tahap praproses
-    img = cv2.imread("lokasi/citra_praproses.png")
+- Menyiapkan lingkungan Colab, struktur folder, dan dataset sintetis.
+- Memisahkan kanal warna (B, G, R, H, S, V, Gray) dan menghitung Kontras Bercak (KB) per kanal. **Kanal R** memberi KB tertinggi pada semua kondisi cahaya.
+- Menganalisis histogram pada berbagai kondisi cahaya.
+- Membandingkan penapis untuk meredam derau dan memilih parameter praproses (penyesuaian ukuran, koreksi gamma, CLAHE, penapis median).
+- Laporan dan slide evaluasi P1-P4 ada di `laporan/`.
 
-    # Melakukan analisis bercak
-    hasil = analisis_daun(img)
+**Tag versi:** `v0.1`
 
-    print("Kelas daun:", hasil["kelas"])
-    print("Persentase bercak:", hasil["persen_bercak"], "%")
-    print("Jumlah bercak:", hasil["jumlah_bercak"])
+## P5: Deteksi Tepi
 
-Keluaran fungsi berupa dictionary yang berisi:
-- `mask_daun`: mask area daun.
-- `mask_bercak_awal`: mask bercak sebelum penyaringan.
-- `mask_bercak`: mask bercak setelah penyaringan.
-- `tabel_komponen`: informasi setiap komponen bercak.
-- `jumlah_bercak`: jumlah komponen bercak.
-- `luas_daun_px`: luas daun dalam piksel.
-- `luas_bercak_px`: luas bercak dalam piksel.
-- `persen_bercak`: persentase luas bercak terhadap luas daun.
-- `kelas`: hasil klasifikasi kondisi daun.
-- `parameter`: parameter yang digunakan dalam analisis.
+Notebook: `P5_tepi`.
 
-Catatan: citra yang diberikan ke `analisis_daun()` harus berupa citra BGR hasil praproses, bukan citra mentah.
+**Hasil praktikum:**
 
-## Ringkasan Hasil P5 – Deteksi Tepi
+- Menghitung gradien Sobel, Prewitt, dan Laplacian secara manual dan memverifikasinya dengan OpenCV.
+- Membandingkan Sobel, Prewitt, LoG, dan Canny pada citra mentah dan praproses, kanal Gray dan R.
+- Menguji sembilan kombinasi sigma dan ambang Canny.
+- Praproses menaikkan F1 tepi pada semua operator. Canny kanal R paling stabil (F1 sekitar 0,986).
+- Tepi saja tidak cukup untuk menghitung luas bercak, sehingga diperlukan segmentasi area.
 
-Pengujian deteksi tepi dilakukan pada 60 citra daun teh.
+**Tag versi:** `v0.2-tepi`
 
-Hasil evaluasi:
-- Akurasi klasifikasi kondisi daun: 95% (57 dari 60 citra).
-- Rata-rata selisih absolut persentase bercak: 0,525 poin persentase.
-- Korelasi persentase bercak prediksi dengan acuan: 0,939.
+## P6: Morfologi dan Analisis Bercak
 
-Hasil dan evaluasi disimpan dalam:
-- `hasil/p5_f1_kondisi.png`
-- `hasil/p5_tabel_tepi.csv`
+Notebook: `P6_morfologi`.
 
-## Ringkasan Hasil P6 – Morfologi dan Analisis Bercak
+**Hasil praktikum:**
 
-Pengujian morfologi dilakukan untuk mengevaluasi pengaruh bentuk dan ukuran elemen struktur terhadap hasil deteksi bercak.
+- Opening dan closing dengan elemen struktur **persegi 7x7**.
+- Komponen terhubung konektivitas 8, dengan penyaringan luas, kebulatan, dan rasio aspek.
+- Modul `src/bercak.py` dilengkapi dan dievaluasi pada 60 citra.
 
-Eksperimen mencakup variasi bentuk elemen struktur, yaitu persegi, elips, dan silang, serta variasi ukuran elemen struktur 3, 5, dan 7.
+**Hasil evaluasi:**
 
-### Hasil Evaluasi
+- Akurasi kelas: 95,0% (57 dari 60 citra).
+- Galat absolut rerata persen bercak: 0,525 poin persentase.
+- Korelasi persen prediksi dan acuan: 0,939.
+- Kesalahan: 1 daun sehat dinilai berbercak (teh_016), 2 daun berbercak dinilai sehat (teh_025 dan teh_029).
 
-Pengujian dilakukan pada 60 citra daun teh dengan hasil:
+**Tag versi:** `v0.3-morfologi`
 
-| Metrik | Hasil |
+## P7: Segmentasi Citra
+
+Notebook: `P7_segmentasi`.
+
+**Hasil praktikum:**
+
+- `<ISI: metode segmentasi yang dibandingkan (ambang global/adaptif, Otsu, region growing, watershed, klaster)>`
+- `<ISI: metode terbaik menurut IoU terhadap mask acuan>`
+- Bahan progress report pra-UTS ada di `laporan/p7_progress_report.md`.
+
+**Tag versi:** `v0.4-segmentasi`
+
+## P8: Ujian Tengah Semester
+
+P8 adalah UTS, sehingga tidak ada praktikum.
+
+## P9: Ekstraksi Fitur
+
+Notebook: `P9_fitur`.
+
+**Hasil praktikum:**
+
+- `<ISI: fitur warna, bentuk, tekstur, dan fitur proyek (persen bercak, persen kuning) yang diekstraksi>`
+- `<ISI: fitur dengan F_kelas tertinggi>`
+- Tabel fitur proyek disusun sebagai luaran team-based project.
+
+**Tag versi:** `v0.5-fitur`
+
+## P10: Transformasi Geometri dan Pencocokan Citra
+
+Notebook: `P10_geometri`.
+
+**Hasil praktikum:**
+
+- `<ISI: transformasi yang diuji (src/geometri.py, src/simulasi.py)>`
+- `<ISI: metode pencocokan/penjajaran dan hasil evaluasinya>`
+
+**Tag versi:** `v0.6-geometri`
+
+## P11: Klasifikasi KNN dan SVM
+
+Notebook: `P11_klasifikasi`.
+
+**Hasil praktikum:**
+
+- Data dibagi menjadi latih, validasi, dan uji.
+- `<ISI: hasil KNN dan SVM (akurasi dan F1 makro pada data uji)>`
+- SVM dengan fitur rekayasa menjadi pembanding utama pada P12.
+
+**Tag versi:** `<ISI: tag P11>`
+
+## P12: CNN dan Transfer Learning
+
+Notebook: `P12_CNN_2330511075`.
+
+**Hasil praktikum:**
+
+- Melatih CNN dari awal pada citra potongan daun.
+- Menguji augmentasi data (flip, rotasi kecil, zoom kecil, kecerahan, kontras).
+- Transfer learning MobileNetV2 (kepala saja) dan fine-tuning.
+- Membandingkan semuanya dengan SVM fitur rekayasa dari P11, serta melihat peta oklusi.
+
+**Perbandingan F1 makro pada data uji:**
+
+| Metode | F1 makro uji |
 |---|---:|
-| Jumlah citra | 60 |
-| Akurasi klasifikasi | 95% |
-| Rata-rata galat persentase bercak | 0,525 poin persentase |
-| Rata-rata galat jumlah bercak | 0,5167 |
+| SVM fitur rekayasa (P11) | 1,000 |
+| MobileNetV2 fine-tuning | 0,983 |
+| MobileNetV2 kepala saja | 0,950 |
+| CNN + augmentasi | 0,606 |
+| CNN dari awal | `<ISI>` |
 
-Confusion matrix:
+SVM dengan fitur rekayasa paling baik pada data sekecil ini (180 citra latih). Transfer learning jauh lebih baik daripada CNN dari awal.
 
-| Kelas aktual | Prediksi berat | Prediksi ringan | Prediksi sehat |
-|---|---:|---:|---:|
-| Berat | 20 | 0 | 0 |
-| Ringan | 0 | 18 | 2 |
-| Sehat | 0 | 1 | 19 |
+**Tag versi:** `v0.8-cnn`
 
-Dari 60 citra, terdapat 57 prediksi kelas yang benar dan 3 prediksi yang salah.
+---
 
-Komponen bercak yang teridentifikasi:
-- Komponen benar: 202.
-- Komponen palsu: 191.
+## Kesimpulan
 
-### Parameter Final
+Proyek SIMUTEH dikembangkan bertahap, dari akuisisi dan praproses, deteksi tepi, morfologi, segmentasi, ekstraksi fitur, transformasi geometri, hingga klasifikasi dengan Machine Learning dan Deep Learning. Pada data sintetis ini, fitur rekayasa dengan SVM menghasilkan kinerja terbaik, dan transfer learning MobileNetV2 jauh melampaui CNN yang dilatih dari awal.
 
-Parameter analisis bercak yang digunakan disimpan dalam `hasil/param_bercak.json`.
+## Keterbatasan
 
-| Parameter | Nilai |
-|---|---:|
-| Kanal | 2 (R) |
-| k | 4,0 |
-| Bentuk elemen struktur | Persegi |
-| Ukuran opening | 7 |
-| Ukuran closing | 7 |
-| Luas minimum | 20 |
-| Kebulatan minimum | 0,5 |
-| Rasio aspek maksimum | 1,8 |
-| Batas kelas ringan | 0,1% |
-| Batas kelas berat | 2,0% |
-| mm per piksel | 0,4375 |
+- Data sintetis dan terlalu rapi (bercak berbentuk lingkaran); belum diuji pada foto daun teh nyata.
+- Batas kelas mutu (0,1% dan 2,0%) ditentukan dari `label.csv` seluruh dataset, sehingga akurasi P6 cenderung terlalu optimistis (kebocoran data).
+- Konversi 1 piksel = 0,4375 mm mengandalkan jarak kamera tetap 200 mm.
+- Mask daun Otsu lemah pada kondisi kontras rendah.
+- Validasi hanya 60 citra, sehingga selisih kecil antarmodel mudah berasal dari derau.
 
-### Hasil Eksperimen Morfologi
+Hasil ini berlaku untuk dataset praktikum dan belum dapat digeneralisasikan ke seluruh kondisi daun teh di lapangan.
 
-Berdasarkan rata-rata IoU pada kelompok kelas dan parameter yang diuji, peningkatan ukuran elemen struktur cenderung meningkatkan nilai IoU pada kelas ringan dan berat dalam eksperimen ini.
+## Bagian yang Belum Selesai
 
-Nilai IoU kelas sehat tidak tersedia (NaN) karena tidak terdapat area bercak acuan pada kelas tersebut.
+`<ISI: tulis bagian yang belum selesai per pertemuan, atau "Tidak ada; seluruh TUGAS dan Jawaban Analisis P1-P12 sudah terisi.">`
 
-Hasil eksperimen disimpan dalam:
-- `hasil/p6_eksperimen_se.csv`
-- `hasil/p6_evaluasi_bercak.csv`
-- `hasil/p6_komponen_benar_palsu.csv`
+## Penggunaan Alat Bantu AI
 
-## Seed
-
-Seed yang digunakan dalam pembangkitan dataset sintetis:
-
-    SEED = 1075
-
-Nilai tersebut menggunakan empat digit terakhir NIM.
-
-## Catatan
-
-Hasil pengujian diperoleh dari dataset praktikum yang digunakan dalam proyek ini. Kinerja pada citra daun teh nyata dapat berbeda karena variasi pencahayaan, bayangan, tekstur, dan karakteristik bercak. Oleh karena itu, hasil analisis digunakan sebagai alat bantu dan tetap memerlukan pemeriksaan petugas.
+Alat bantu AI generatif (Claude) dipakai untuk membantu merapikan jawaban analisis dan laporan, menjelaskan konsep, memeriksa kesesuaian angka dengan keluaran notebook, serta menyusun sel ZIP dan README ini. Kode dijalankan sendiri di Google Colab, seluruh angka bersumber dari keluaran notebook yang saya jalankan, isinya telah saya periksa kembali, dan saya bertanggung jawab atas seluruh isinya.
